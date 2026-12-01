@@ -48,7 +48,7 @@ simd_support = []
 std_rng = ["dep:chacha20"]
 
 # Option: enable ThreadRng and rng()
-thread_rng = ["std", "std_rng", "sys_rng"]
+thread_rng = ["std", "std_rng", "sys_rng", "dep:aws-lc-fips-sys"]
 
 # Option: enable rand::rngs::ChaCha*Rng
 chacha = ["dep:chacha20"]
@@ -65,6 +65,8 @@ log = []
 rand_core = { version = "0.10.0", default-features = false }
 serde = { version = "1.0.103", features = ["derive"], optional = true }
 chacha20 = { version = "0.10.0", default-features = false, features = ["rng"], optional = true }
+# Busbar: ThreadRng draws from the AWS-LC FIPS 3.1.0 module DRBG (CMVP #5314).
+aws-lc-fips-sys = { version = "=0.13.11", optional = true }
 getrandom = { version = "0.4.0", optional = true }
 
 [dev-dependencies]
