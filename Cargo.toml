@@ -28,7 +28,7 @@ features = ["serde"]
 
 [features]
 # Meta-features:
-default = ["std", "std_rng", "sys_rng", "thread_rng"]
+default = ["std", "sys_rng", "thread_rng"]
 serde = ["dep:serde"]
 
 # Option (enabled by default): without "std" rand uses libcore; this option
@@ -48,7 +48,7 @@ simd_support = []
 std_rng = ["dep:chacha20"]
 
 # Option: enable ThreadRng and rng()
-thread_rng = ["std", "std_rng", "sys_rng"]
+thread_rng = ["std", "sys_rng", "dep:aws-lc-fips-sys"]
 
 # Option: enable rand::rngs::ChaCha*Rng
 chacha = ["dep:chacha20"]
@@ -62,6 +62,7 @@ unbiased = []
 log = []
 
 [dependencies]
+aws-lc-fips-sys = { version = "=0.14.4", optional = true }
 rand_core = { version = "0.10.0", default-features = false }
 serde = { version = "1.0.103", features = ["derive"], optional = true }
 chacha20 = { version = "0.10.0", default-features = false, features = ["rng"], optional = true }
